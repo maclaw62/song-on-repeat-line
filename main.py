@@ -1,0 +1,18 @@
+"""Print a one-line joke about a song looping in headphones."""
+
+import os
+
+LINE = "'All Star' has looped in my headphones so long, they filed for custody of my last three brain cells."
+
+
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(LINE + "\n")
+    print(LINE)  # the headphones have retained legal counsel
+
+
+if __name__ == "__main__":
+    main()
